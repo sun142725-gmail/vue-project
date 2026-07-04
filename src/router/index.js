@@ -1,0 +1,80 @@
+import { createRouter, createWebHistory } from 'vue-router'
+import HomeView from '@/views/HomeView.vue'
+
+const routes = [
+  {
+    path: '/',
+    name: 'Home',
+    component: HomeView,
+    meta: { title: '组件库' }
+  },
+  {
+    path: '/demo/button',
+    name: 'ButtonDemo',
+    component: () => import('@/views/demos/ButtonDemo.vue'),
+    meta: { title: 'BaseButton 按钮' }
+  },
+  {
+    path: '/demo/empty',
+    name: 'EmptyDemo',
+    component: () => import('@/views/demos/EmptyDemo.vue'),
+    meta: { title: 'BaseEmpty 空状态' }
+  },
+  {
+    path: '/demo/loading',
+    name: 'LoadingDemo',
+    component: () => import('@/views/demos/LoadingDemo.vue'),
+    meta: { title: 'BaseLoading 加载' }
+  },
+  {
+    path: '/demo/modal',
+    name: 'ModalDemo',
+    component: () => import('@/views/demos/ModalDemo.vue'),
+    meta: { title: 'BaseModal 弹窗' }
+  },
+  {
+    path: '/demo/list',
+    name: 'ListDemo',
+    component: () => import('@/views/demos/ListDemo.vue'),
+    meta: { title: 'BaseList 列表' }
+  },
+  {
+    path: '/demo/form-item',
+    name: 'FormItemDemo',
+    component: () => import('@/views/demos/FormItemDemo.vue'),
+    meta: { title: 'BaseFormItem 表单项' }
+  },
+  {
+    path: '/demo/tag',
+    name: 'TagDemo',
+    component: () => import('@/views/demos/TagDemo.vue'),
+    meta: { title: 'BaseTag 标签' }
+  },
+  {
+    path: '/demo/image',
+    name: 'ImageDemo',
+    component: () => import('@/views/demos/ImageDemo.vue'),
+    meta: { title: 'BaseImage 图片' }
+  },
+  {
+    path: '/demo/card',
+    name: 'CardDemo',
+    component: () => import('@/views/demos/CardDemo.vue'),
+    meta: { title: 'BaseCard 卡片' }
+  }
+]
+
+const router = createRouter({
+  history: createWebHistory(import.meta.env.BASE_URL),
+  routes,
+  scrollBehavior() {
+    return { top: 0 }
+  }
+})
+
+router.beforeEach((to, from, next) => {
+  document.title = to.meta.title || 'H5 Base Framework'
+  next()
+})
+
+export default router

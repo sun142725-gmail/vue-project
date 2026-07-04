@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "skills": {
+    "tailwindcss-mobile-first": {
+      "source": "/Users/sunjihong/Downloads/claude-plugin-marketplace-main",
+      "sourceType": "local",
+      "computedHash": "b57cdd86a0bc0bfb35e5e42e6adf79c5fece774cea7340f1d992ff6e93cdc002"
+    }
+  }
+}
