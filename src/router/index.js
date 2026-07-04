@@ -61,6 +61,24 @@ const routes = [
     name: 'CardDemo',
     component: () => import('@/views/demos/CardDemo.vue'),
     meta: { title: 'BaseCard 卡片' }
+  },
+  {
+    path: '/demo/scroll',
+    name: 'ScrollDemo',
+    component: () => import('@/views/demos/ScrollDemo.vue'),
+    meta: { title: 'BaseScroll 滚动' }
+  },
+  {
+    path: '/demo/swiper',
+    name: 'SwiperDemo',
+    component: () => import('@/views/demos/SwiperDemo.vue'),
+    meta: { title: 'BaseSwiper 轮播' }
+  },
+  {
+    path: '/demo/tabs',
+    name: 'TabsDemo',
+    component: () => import('@/views/demos/TabsDemo.vue'),
+    meta: { title: 'BaseTabs 标签页' }
   }
 ]
 

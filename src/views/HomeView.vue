@@ -26,7 +26,7 @@
             v-for="(item, index) in COMPONENT_LIST"
             :key="item.name"
             class="grid-item flex flex-col items-center justify-center py-20 px-8 min-h-touch active:bg-gray-50 transition-colors"
-            :class="{ 'border-r border-b border-gray-100': index % 3 !== 2, 'border-b border-gray-100': index < 6 }"
+            :class="gridItemClass(index)"
             @click="$router.push(item.route)"
           >
             <div
@@ -65,6 +65,20 @@
 
 <script setup>
 import { COMPONENT_LIST } from '@/constants/components'
+
+const cols = 3
+const lastFullRowIndex = Math.floor(COMPONENT_LIST.length / cols) * cols
+
+function gridItemClass(index) {
+  const classes = []
+  if (index % cols !== cols - 1) {
+    classes.push('border-r', 'border-gray-100')
+  }
+  if (index < lastFullRowIndex) {
+    classes.push('border-b', 'border-gray-100')
+  }
+  return classes
+}
 </script>
 
 <style scoped>

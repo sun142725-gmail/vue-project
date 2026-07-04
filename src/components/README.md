@@ -340,3 +340,167 @@
   <!-- 内容 -->
 </base-card>
 ```
+
+---
+
+## BaseScroll 滚动容器
+
+基于 BetterScroll 2.0 封装，支持纵向/横向滚动、下拉刷新、上拉加载、滚动条。
+
+### Props
+
+| 属性             | 类型                | 默认值       | 说明                                 |
+|------------------|---------------------|--------------|--------------------------------------|
+| direction        | string              | vertical     | 滚动方向：vertical / horizontal / free |
+| click            | boolean             | true         | 是否派发点击事件                     |
+| pullDownRefresh  | boolean / object    | false        | 是否开启下拉刷新                     |
+| pullUpLoad       | boolean / object    | false        | 是否开启上拉加载                     |
+| scrollbar        | boolean / object    | false        | 是否显示滚动条                       |
+| probeType        | number              | 0            | 滚动监听精度                         |
+| listenScroll     | boolean             | false        | 是否监听滚动位置                     |
+| mouseWheel       | boolean / object    | false        | 是否启用鼠标滚轮                     |
+| nestedScroll     | boolean / object    | false        | 是否启用嵌套滚动（用于 Tabs 等场景） |
+
+### Events
+
+| 事件         | 说明                     |
+|--------------|--------------------------|
+| scroll       | 滚动中                   |
+| scrollStart  | 开始滚动                 |
+| scrollEnd    | 滚动结束                 |
+| pullingDown  | 下拉刷新触发             |
+| pullingUp    | 上拉加载触发             |
+
+### Slots
+
+| 插槽名    | 说明                       |
+|-----------|----------------------------|
+| default   | 滚动内容                   |
+| pullDown  | 下拉状态，参数 { status }  |
+| pullUp    | 上拉状态，参数 { status }  |
+
+### Methods
+
+| 方法              | 说明                     |
+|-------------------|--------------------------|
+| refresh()         | 刷新滚动尺寸             |
+| finishPullDown()  | 结束下拉刷新             |
+| finishPullUp(hasMore) | 结束上拉加载，hasMore=false 表示无更多 |
+| enablePullUp()    | 重新开启上拉加载         |
+| scrollTo(x, y, time) | 滚动到指定位置       |
+
+### 示例
+
+```vue
+<base-scroll
+  ref="scrollRef"
+  :pull-down-refresh="true"
+  :pull-up-load="true"
+  :scrollbar="true"
+  @pulling-down="onRefresh"
+  @pulling-up="onLoadMore"
+>
+  <van-cell v-for="item in list" :key="item.id" :title="item.title" />
+</base-scroll>
+```
+
+---
+
+## BaseSwiper 轮播
+
+基于 BetterScroll 2.0 Slide 插件封装，支持循环、自动播放、分页点、自定义内容。
+
+### Props
+
+| 属性          | 类型      | 默认值   | 说明                  |
+|---------------|-----------|----------|-----------------------|
+| list          | array     | []       | 数据列表              |
+| keyField      | string    | ''       | 唯一键字段名          |
+| loop          | boolean   | true     | 是否循环              |
+| autoplay      | boolean   | true     | 是否自动播放          |
+| interval      | number    | 3000     | 自动播放间隔 ms       |
+| showDots      | boolean   | true     | 是否显示分页点        |
+| initialIndex  | number    | 0        | 初始索引              |
+| speed         | number    | 400      | 切换速度 ms           |
+| vertical      | boolean   | false    | 是否纵向轮播          |
+
+### Events
+
+| 事件   | 说明                     |
+|--------|--------------------------|
+| change | 当前页变化               |
+| click  | 点击当前页               |
+
+### Methods
+
+| 方法              | 说明                     |
+|-------------------|--------------------------|
+| refresh()         | 刷新尺寸                 |
+| goToPage(index)   | 跳转到指定页             |
+| prev()            | 上一页                   |
+| next()            | 下一页                   |
+
+### 示例
+
+```vue
+<base-swiper :list="bannerList" :loop="true" :autoplay="true">
+  <template #default="{ item, index }">
+    <img :src="item.image" class="w-full h-full object-cover" />
+  </template>
+</base-swiper>
+```
+
+---
+
+## BaseTabs 标签页
+
+基于 BetterScroll 2.0 Slide + nested-scroll 封装，支持点击/左右滑动切换 Tab，内部垂直滚动与横向切换手势互不冲突。
+
+### Props
+
+| 属性        | 类型      | 默认值   | 说明                  |
+|-------------|-----------|----------|-----------------------|
+| tabs        | array     | []       | Tab 数据 { title, key?, content? } |
+| modelValue  | number    | 0        | 当前激活索引          |
+| speed       | number    | 300      | 切换动画时长 ms       |
+| loop        | boolean   | false    | 是否循环切换          |
+| swipeable   | boolean   | true     | 是否允许滑动切换      |
+
+### Events
+
+| 事件                | 说明                     |
+|---------------------|--------------------------|
+| update:modelValue   | 激活索引变化             |
+| change              | 切换完成，参数 (index, tab) |
+
+### Slots
+
+| 插槽名             | 说明                                           |
+|--------------------|------------------------------------------------|
+| default            | 所有 Tab 默认内容，参数 { tab, index, active } |
+| tab-${index}       | 单独定义第 index 个 Tab 的内容                 |
+
+### Methods
+
+| 方法              | 说明                     |
+|-------------------|--------------------------|
+| refresh()         | 刷新尺寸                 |
+| switchTab(index)  | 切换到指定 Tab           |
+
+### 示例
+
+```vue
+<base-tabs v-model="activeIndex" :tabs="tabs" @change="onChange">
+  <template #default="{ tab, index, active }">
+    <base-scroll v-if="active" nested-scroll>
+      <div class="p-16">{{ tab.content }}</div>
+    </base-scroll>
+  </template>
+</base-tabs>
+```
+
+### 手势冲突说明
+
+- 外层 Tab 内容区使用 BetterScroll 横向 Slide，配置 `nestedScroll: true`
+- 内部垂直滚动区域使用 `<base-scroll nested-scroll>`，同样开启 `nestedScroll`
+- BetterScroll 的 `nested-scroll` 插件会自动判断手势方向，横向滑动切换 Tab，纵向滑动交给内部滚动

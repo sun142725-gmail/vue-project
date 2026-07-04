@@ -70,5 +70,29 @@ export const COMPONENT_LIST = [
     icon: 'card-o',
     route: '/demo/card',
     color: '#0369a1'
+  },
+  {
+    name: 'BaseScroll',
+    title: '滚动',
+    desc: 'BS 滚动 / 下拉 / 上拉',
+    icon: 'sort',
+    route: '/demo/scroll',
+    color: '#075985'
+  },
+  {
+    name: 'BaseSwiper',
+    title: '轮播',
+    desc: 'BS Slide 轮播',
+    icon: 'photo',
+    route: '/demo/swiper',
+    color: '#0c4a6e'
+  },
+  {
+    name: 'BaseTabs',
+    title: '标签页',
+    desc: 'BS 滑动切换 Tab',
+    icon: 'orders-o',
+    route: '/demo/tabs',
+    color: '#075985'
   }
 ]
