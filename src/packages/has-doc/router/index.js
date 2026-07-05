@@ -33,12 +33,6 @@ const routes = [
     meta: { title: 'BaseModal 弹窗' }
   },
   {
-    path: '/demo/list',
-    name: 'ListDemo',
-    component: () => import('../views/demos/ListDemo.vue'),
-    meta: { title: 'BaseList 列表' }
-  },
-  {
     path: '/demo/form-item',
     name: 'FormItemDemo',
     component: () => import('../views/demos/FormItemDemo.vue'),

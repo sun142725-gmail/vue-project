@@ -1,6 +1,6 @@
 <template>
   <div ref="wrapperRef" class="base-scroll relative overflow-hidden">
-    <div class="base-scroll-content">
+    <div class="base-scroll-content" :class="contentClass">
       <slot />
 
       <!-- 下拉刷新状态 -->
@@ -62,6 +62,13 @@ let bs = null
 const pullDownStatus = ref('default')
 const pullUpStatus = ref('default')
 
+// 横向/自由滚动时内容容器需为 inline-block，宽度收缩到内容实际宽度，
+// 这样 BetterScroll 才能检测到内容比容器更宽从而启用横向滚动
+const contentClass = computed(() => ({
+  'content-horizontal': props.direction === 'horizontal',
+  'content-free': props.direction === 'free'
+}))
+
 const pullDownText = computed(() => {
   const map = {
     default: '下拉刷新',
@@ -89,6 +96,7 @@ function initScroll() {
   const options = {
     scrollX: props.direction === 'horizontal' || props.direction === 'free',
     scrollY: props.direction === 'vertical' || props.direction === 'free',
+    freeScroll: props.direction === 'free',
     click: props.click,
     probeType: props.listenScroll ? props.probeType : 0,
     scrollbar: props.scrollbar,
@@ -189,11 +197,25 @@ function scrollToElement(el, time = 300, offsetX = false, offsetY = false) {
   }
 }
 
+let resizeObserver = null
+
 onMounted(() => {
-  initScroll()
+  nextTick(() => {
+    initScroll()
+    if (wrapperRef.value && window.ResizeObserver) {
+      resizeObserver = new ResizeObserver(() => {
+        refresh()
+      })
+      resizeObserver.observe(wrapperRef.value)
+    }
+  })
 })
 
 onUnmounted(() => {
+  if (resizeObserver) {
+    resizeObserver.disconnect()
+    resizeObserver = null
+  }
   if (bs) {
     bs.destroy()
     bs = null
@@ -220,6 +242,13 @@ defineExpose({
 <style scoped>
 .base-scroll {
   height: 100%;
+  touch-action: none;
+}
+
+/* 横向/自由滚动：内容容器改为 inline-block，宽度由内容撑开 */
+.base-scroll-content.content-horizontal,
+.base-scroll-content.content-free {
+  display: inline-block;
 }
 
 .pulldown-wrapper {

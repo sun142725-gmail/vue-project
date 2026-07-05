@@ -1,7 +1,7 @@
 <template>
-  <div class="home-page min-h-full bg-gray-50 pb-safe_bottom">
+  <div class="home-page flex flex-col h-screen bg-gray-50 overflow-hidden">
     <!-- 顶部标题区 -->
-    <div class="header px-16 pt-20 pb-24 bg-gradient-to-br from-primary-500 to-primary-400">
+    <div class="header px-16 pt-20 pb-24 bg-gradient-to-br from-primary-500 to-primary-400 flex-shrink-0">
       <div class="flex-between text-white mb-20">
         <div>
           <h1 class="text-xl font-bold">组件库</h1>
@@ -18,47 +18,53 @@
       </div>
     </div>
 
-    <!-- 9 宫格 -->
-    <div class="px-12 -mt-12">
-      <div class="bg-white rounded-lg shadow-card overflow-hidden">
-        <div class="grid grid-cols-3">
-          <div
-            v-for="(item, index) in COMPONENT_LIST"
-            :key="item.name"
-            class="grid-item flex flex-col items-center justify-center py-20 px-8 min-h-touch active:bg-gray-50 transition-colors"
-            :class="gridItemClass(index)"
-            @click="$router.push(item.route)"
-          >
-            <div
-              class="icon-box w-[44px] h-[44px] rounded-lg flex-center mb-12"
-              :style="{ background: `${item.color}15` }"
-            >
-              <van-icon :name="item.icon" size="22" :color="item.color" />
+    <div class="flex-1 overflow-hidden min-h-0 pb-safe_bottom">
+      <base-scroll>
+        <div>
+          <!-- 9 宫格 -->
+          <div class="px-12 -mt-12">
+            <div class="bg-white rounded-lg shadow-card overflow-hidden">
+              <div class="grid grid-cols-3">
+                <div
+                  v-for="(item, index) in COMPONENT_LIST"
+                  :key="item.name"
+                  class="grid-item flex flex-col items-center justify-center py-20 px-8 min-h-touch active:bg-gray-50 transition-colors"
+                  :class="gridItemClass(index)"
+                  @click="$router.push(item.route)"
+                >
+                  <div
+                    class="icon-box w-[44px] h-[44px] rounded-lg flex-center mb-12"
+                    :style="{ background: `${item.color}15` }"
+                  >
+                    <van-icon :name="item.icon" size="22" :color="item.color" />
+                  </div>
+                  <span class="text-base font-medium text-gray-800">{{ item.title }}</span>
+                  <span class="text-xs text-gray-400 mt-4">{{ item.desc }}</span>
+                </div>
+              </div>
             </div>
-            <span class="text-base font-medium text-gray-800">{{ item.title }}</span>
-            <span class="text-xs text-gray-400 mt-4">{{ item.desc }}</span>
           </div>
-        </div>
-      </div>
-    </div>
 
-    <!-- 使用说明 -->
-    <div class="px-12 mt-12 pb-24">
-      <div class="app-card">
-        <div class="flex items-start">
-          <div class="w-[32px] h-[32px] rounded-full bg-warning/10 flex-center mr-12 flex-shrink-0">
-            <van-icon name="info-o" size="16" color="#ff7d00" />
-          </div>
-          <div>
-            <h3 class="text-base font-bold text-gray-800 mb-8">使用说明</h3>
-            <p class="text-sm text-gray-500 leading-relaxed">
-              组件统一存放在 <code class="text-primary-500">src/components</code>，基于
-              <code class="text-primary-500">unplugin-vue-components</code> 自动注册，页面中直接使用
-              <code class="text-primary-500">&lt;base-button /&gt;</code> 等标签即可，无需手动 import。
-            </p>
+          <!-- 使用说明 -->
+          <div class="px-12 mt-12 pb-24">
+            <div class="app-card">
+              <div class="flex items-start">
+                <div class="w-[32px] h-[32px] rounded-full bg-warning/10 flex-center mr-12 flex-shrink-0">
+                  <van-icon name="info-o" size="16" color="#ff7d00" />
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-gray-800 mb-8">使用说明</h3>
+                  <p class="text-sm text-gray-500 leading-relaxed">
+                    组件统一存放在 <code class="text-primary-500">src/components</code>，基于
+                    <code class="text-primary-500">unplugin-vue-components</code> 自动注册，页面中直接使用
+                    <code class="text-primary-500">&lt;base-button /&gt;</code> 等标签即可，无需手动 import。
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </base-scroll>
     </div>
   </div>
 </template>

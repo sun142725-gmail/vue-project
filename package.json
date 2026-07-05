@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "VITE_APP=has-doc vite",
-    "dev:has-doc": "VITE_APP=has-doc vite",
+    "dev:doc": "VITE_APP=has-doc vite",
     "build": "VITE_APP=has-doc vite build",
     "build:has-doc": "VITE_APP=has-doc vite build",
     "preview": "vite preview"

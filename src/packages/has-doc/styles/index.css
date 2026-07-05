@@ -32,3 +32,6 @@
     height: theme('height.btn_md');
   }
 }
+.demo-page{
+  height: 100vh;
+}

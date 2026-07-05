@@ -150,55 +150,6 @@
 
 ---
 
-## BaseList 列表
-
-下拉刷新 + 无限滚动加载，基于 Vant PullRefresh 与 List 封装。
-
-### Props
-
-| 属性            | 类型      | 默认值               | 说明                  |
-|-----------------|-----------|----------------------|-----------------------|
-| list            | array     | []                   | 数据列表              |
-| loading         | boolean   | false                | 加载状态              |
-| finished        | boolean   | false                | 是否已加载完成        |
-| finishedText    | string    | 没有更多了           | 完成提示              |
-| errorText       | string    | 请求失败，点击重新加载 | 错误提示             |
-| immediateCheck  | boolean   | true                 | 是否立即检查滚动      |
-
-### Events
-
-| 事件                | 说明                     |
-|---------------------|--------------------------|
-| load                | 滚动到底部加载更多       |
-| refresh             | 下拉刷新                 |
-| update:loading      | 更新 loading 状态        |
-| update:finished     | 更新 finished 状态       |
-
-### Slots
-
-| 插槽名    | 说明                       |
-|-----------|----------------------------|
-| default   | 列表内容，参数 { list }    |
-| finished  | 自定义完成提示             |
-
-### 示例
-
-```vue
-<base-list
-  :list="list"
-  :loading="loading"
-  :finished="finished"
-  @load="loadMore"
-  @refresh="onRefresh"
->
-  <template #default="{ list }">
-    <van-cell v-for="item in list" :key="item.id" :title="item.title" />
-  </template>
-</base-list>
-```
-
----
-
 ## BaseFormItem 表单项
 
 基于 Vant Field 封装，统一输入框样式。

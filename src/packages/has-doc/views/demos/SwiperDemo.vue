@@ -1,36 +1,38 @@
 <template>
-  <div class="demo-page min-h-full bg-gray-50 pb-safe_bottom">
+  <div class="demo-page flex flex-col h-screen bg-gray-50 overflow-hidden">
     <van-nav-bar title="BaseSwiper 轮播" left-arrow fixed placeholder @click-left="$router.back()" />
 
-    <div class="demo-content p-16">
-      <!-- 基础轮播 -->
-      <section class="mb-24">
-        <h3 class="text-sm font-bold text-gray-700 mb-12">基础轮播</h3>
-        <div class="bg-white rounded-lg shadow-card overflow-hidden" style="height: 160px">
-          <base-swiper :list="bannerList" @change="onChange" @click="onClick" />
-        </div>
-      </section>
+    <div class="demo-content flex-1 overflow-hidden min-h-0 p-16 pb-safe_bottom">
+      <base-scroll>
+        <div>
+          <!-- 基础轮播 -->
+          <section class="mb-24">
+            <h3 class="text-sm font-bold text-gray-700 mb-12">基础轮播</h3>
+            <div class="bg-white rounded-lg shadow-card overflow-hidden" style="height: 160px">
+              <base-swiper :list="bannerList" @change="onChange" @click="onClick" />
+            </div>
+          </section>
 
-      <!-- 自定义内容 -->
-      <section class="mb-24">
-        <h3 class="text-sm font-bold text-gray-700 mb-12">自定义内容</h3>
-        <div class="bg-white rounded-lg shadow-card overflow-hidden" style="height: 160px">
-          <base-swiper :list="colorList" :autoplay="false" :loop="false">
-            <template #default="{ item, index }">
-              <div
-                class="w-full h-full flex-center"
-                :style="{ background: item }"
-              >
-                <span class="text-xl text-white font-bold">Slide {{ index + 1 }}</span>
-              </div>
-            </template>
-          </base-swiper>
-        </div>
-      </section>
+          <!-- 自定义内容 -->
+          <section class="mb-24">
+            <h3 class="text-sm font-bold text-gray-700 mb-12">自定义内容</h3>
+            <div class="bg-white rounded-lg shadow-card overflow-hidden" style="height: 160px">
+              <base-swiper :list="colorList" :autoplay="false" :loop="false">
+                <template #default="{ item, index }">
+                  <div
+                    class="w-full h-full flex-center"
+                    :style="{ background: item }"
+                  >
+                    <span class="text-xl text-white font-bold">Slide {{ index + 1 }}</span>
+                  </div>
+                </template>
+              </base-swiper>
+            </div>
+          </section>
 
-      <section>
-        <h3 class="text-sm font-bold text-gray-700 mb-12">代码示例</h3>
-        <pre class="code-block text-xs bg-gray-800 text-primary-300 p-16 rounded-lg overflow-x-auto">&lt;base-swiper
+          <section>
+            <h3 class="text-sm font-bold text-gray-700 mb-12">代码示例</h3>
+            <pre class="code-block text-xs bg-gray-800 text-primary-300 p-16 rounded-lg whitespace-pre-wrap break-words">&lt;base-swiper
   :list=&quot;bannerList&quot;
   :loop=&quot;true&quot;
   :autoplay=&quot;true&quot;
@@ -42,7 +44,9 @@
     &lt;img :src=&quot;item.image&quot; class=&quot;w-full h-full&quot; /&gt;
   &lt;/template&gt;
 &lt;/base-swiper&gt;</pre>
-      </section>
+          </section>
+        </div>
+      </base-scroll>
     </div>
   </div>
 </template>

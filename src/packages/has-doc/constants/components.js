@@ -32,14 +32,6 @@ export const COMPONENT_LIST = [
     color: '#f53f3f'
   },
   {
-    name: 'BaseList',
-    title: '列表',
-    desc: '下拉刷新 / 无限滚动',
-    icon: 'records-o',
-    route: '/demo/list',
-    color: '#0284c7'
-  },
-  {
     name: 'BaseFormItem',
     title: '表单项',
     desc: '输入 / 校验 / 插槽',
