@@ -4,8 +4,8 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "VITE_APP=has-doc vite --port 5173",
-    "dev:has-doc": "VITE_APP=has-doc vite --port 5174",
+    "dev": "VITE_APP=has-doc vite",
+    "dev:has-doc": "VITE_APP=has-doc vite",
     "build": "VITE_APP=has-doc vite build",
     "build:has-doc": "VITE_APP=has-doc vite build",
     "preview": "vite preview"
