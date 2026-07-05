@@ -64,7 +64,7 @@
 </template>
 
 <script setup>
-import { COMPONENT_LIST } from '@/constants/components'
+import { COMPONENT_LIST } from '../constants/components'
 
 const cols = 3
 const lastFullRowIndex = Math.floor(COMPONENT_LIST.length / cols) * cols

@@ -1,6 +1,13 @@
+import { resolve } from 'path'
+
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./index.html', './src/**/*.{vue,js,ts,jsx,tsx}'],
+  content: [
+    resolve(__dirname, 'src/packages/*/index.html'),
+    resolve(__dirname, 'src/packages/**/*.{vue,js,ts,jsx,tsx}'),
+    resolve(__dirname, 'src/components/**/*.{vue,js,ts,jsx,tsx}'),
+    resolve(__dirname, 'src/locales/**/*.{js,ts}')
+  ],
   theme: {
     // 1. 全局颜色规范（主色/辅助/中性/状态色，全项目统一）
     colors: {

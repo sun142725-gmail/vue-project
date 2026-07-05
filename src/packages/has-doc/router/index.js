@@ -1,5 +1,5 @@
-import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '@/views/HomeView.vue'
+import { createRouter, createWebHashHistory } from 'vue-router'
+import HomeView from '../views/HomeView.vue'
 
 const routes = [
   {
@@ -11,79 +11,80 @@ const routes = [
   {
     path: '/demo/button',
     name: 'ButtonDemo',
-    component: () => import('@/views/demos/ButtonDemo.vue'),
+    component: () => import('../views/demos/ButtonDemo.vue'),
     meta: { title: 'BaseButton 按钮' }
   },
   {
     path: '/demo/empty',
     name: 'EmptyDemo',
-    component: () => import('@/views/demos/EmptyDemo.vue'),
+    component: () => import('../views/demos/EmptyDemo.vue'),
     meta: { title: 'BaseEmpty 空状态' }
   },
   {
     path: '/demo/loading',
     name: 'LoadingDemo',
-    component: () => import('@/views/demos/LoadingDemo.vue'),
+    component: () => import('../views/demos/LoadingDemo.vue'),
     meta: { title: 'BaseLoading 加载' }
   },
   {
     path: '/demo/modal',
     name: 'ModalDemo',
-    component: () => import('@/views/demos/ModalDemo.vue'),
+    component: () => import('../views/demos/ModalDemo.vue'),
     meta: { title: 'BaseModal 弹窗' }
   },
   {
     path: '/demo/list',
     name: 'ListDemo',
-    component: () => import('@/views/demos/ListDemo.vue'),
+    component: () => import('../views/demos/ListDemo.vue'),
     meta: { title: 'BaseList 列表' }
   },
   {
     path: '/demo/form-item',
     name: 'FormItemDemo',
-    component: () => import('@/views/demos/FormItemDemo.vue'),
+    component: () => import('../views/demos/FormItemDemo.vue'),
     meta: { title: 'BaseFormItem 表单项' }
   },
   {
     path: '/demo/tag',
     name: 'TagDemo',
-    component: () => import('@/views/demos/TagDemo.vue'),
+    component: () => import('../views/demos/TagDemo.vue'),
     meta: { title: 'BaseTag 标签' }
   },
   {
     path: '/demo/image',
     name: 'ImageDemo',
-    component: () => import('@/views/demos/ImageDemo.vue'),
+    component: () => import('../views/demos/ImageDemo.vue'),
     meta: { title: 'BaseImage 图片' }
   },
   {
     path: '/demo/card',
     name: 'CardDemo',
-    component: () => import('@/views/demos/CardDemo.vue'),
+    component: () => import('../views/demos/CardDemo.vue'),
     meta: { title: 'BaseCard 卡片' }
   },
   {
     path: '/demo/scroll',
     name: 'ScrollDemo',
-    component: () => import('@/views/demos/ScrollDemo.vue'),
+    component: () => import('../views/demos/ScrollDemo.vue'),
     meta: { title: 'BaseScroll 滚动' }
   },
   {
     path: '/demo/swiper',
     name: 'SwiperDemo',
-    component: () => import('@/views/demos/SwiperDemo.vue'),
+    component: () => import('../views/demos/SwiperDemo.vue'),
     meta: { title: 'BaseSwiper 轮播' }
   },
   {
     path: '/demo/tabs',
     name: 'TabsDemo',
-    component: () => import('@/views/demos/TabsDemo.vue'),
+    component: () => import('../views/demos/TabsDemo.vue'),
     meta: { title: 'BaseTabs 标签页' }
   }
 ]
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  // MPA 每个包独立部署，使用 hash 模式避免不同入口之间的 base 路径问题
+  history: createWebHashHistory(),
   routes,
   scrollBehavior() {
     return { top: 0 }

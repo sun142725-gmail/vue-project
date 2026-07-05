@@ -35,3 +35,7 @@ pnpm-debug.log*
 
 # Coverage
 coverage
+
+# Trae skill cache
+.agents/
+skills-lock.json

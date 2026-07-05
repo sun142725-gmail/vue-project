@@ -4,8 +4,10 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "VITE_APP=has-doc vite --port 5173",
+    "dev:has-doc": "VITE_APP=has-doc vite --port 5174",
+    "build": "VITE_APP=has-doc vite build",
+    "build:has-doc": "VITE_APP=has-doc vite build",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -18,7 +20,6 @@
     "@better-scroll/wheel": "^2.5.1",
     "axios": "^1.7.7",
     "dayjs": "^1.11.21",
-    "http-proxy": "^1.18.1",
     "js-cookie": "^3.0.5",
     "pinia": "^2.3.0",
     "vant": "^4.9.8",
