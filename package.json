@@ -18,6 +18,7 @@
     "@better-scroll/scroll-bar": "^2.5.1",
     "@better-scroll/slide": "^2.5.1",
     "@better-scroll/wheel": "^2.5.1",
+    "async-validator": "^4.2.5",
     "axios": "^1.7.7",
     "dayjs": "^1.11.21",
     "js-cookie": "^3.0.5",

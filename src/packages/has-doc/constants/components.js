@@ -32,12 +32,12 @@ export const COMPONENT_LIST = [
     color: '#f53f3f'
   },
   {
-    name: 'BaseFormItem',
-    title: '表单项',
-    desc: '输入 / 校验 / 插槽',
-    icon: 'edit',
-    route: '/demo/form-item',
-    color: '#86909c'
+    name: 'SelfForm',
+    title: '自研表单',
+    desc: '校验 / 上传 / 分组',
+    icon: 'records',
+    route: '/demo/self-form',
+    color: '#0ea5e9'
   },
   {
     name: 'BaseTag',

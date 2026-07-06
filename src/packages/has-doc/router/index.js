@@ -33,12 +33,6 @@ const routes = [
     meta: { title: 'BaseModal 弹窗' }
   },
   {
-    path: '/demo/form-item',
-    name: 'FormItemDemo',
-    component: () => import('../views/demos/FormItemDemo.vue'),
-    meta: { title: 'BaseFormItem 表单项' }
-  },
-  {
     path: '/demo/tag',
     name: 'TagDemo',
     component: () => import('../views/demos/TagDemo.vue'),
@@ -61,6 +55,12 @@ const routes = [
     name: 'ScrollDemo',
     component: () => import('../views/demos/ScrollDemo.vue'),
     meta: { title: 'BaseScroll 滚动' }
+  },
+  {
+    path: '/demo/self-form',
+    name: 'SelfFormDemo',
+    component: () => import('../views/demos/SelfFormDemo.vue'),
+    meta: { title: 'SelfForm 表单' }
   },
   {
     path: '/demo/swiper',

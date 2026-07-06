@@ -30,7 +30,7 @@
                   :key="item.name"
                   class="grid-item flex flex-col items-center justify-center py-20 px-8 min-h-touch active:bg-gray-50 transition-colors"
                   :class="gridItemClass(index)"
-                  @click="$router.push(item.route)"
+                  @click.stop="$router.push(item.route)"
                 >
                   <div
                     class="icon-box w-[44px] h-[44px] rounded-lg flex-center mb-12"
