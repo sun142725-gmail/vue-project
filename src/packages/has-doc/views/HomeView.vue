@@ -1,5 +1,5 @@
 <template>
-  <div class="home-page flex flex-col h-screen bg-gray-50 overflow-hidden">
+  <div class="home-page flex flex-col h-[100vh] bg-gray-50 overflow-hidden">
     <!-- 顶部标题区 -->
     <div class="header px-16 pt-20 pb-24 bg-gradient-to-br from-primary-500 to-primary-400 flex-shrink-0">
       <div class="flex-between text-white mb-20">
@@ -22,7 +22,7 @@
       <base-scroll>
         <div>
           <!-- 9 宫格 -->
-          <div class="px-12 -mt-12">
+          <div class="px-12 pt-12">
             <div class="bg-white rounded-lg shadow-card overflow-hidden">
               <div class="grid grid-cols-3">
                 <div
@@ -30,7 +30,7 @@
                   :key="item.name"
                   class="grid-item flex flex-col items-center justify-center py-20 px-8 min-h-touch active:bg-gray-50 transition-colors"
                   :class="gridItemClass(index)"
-                  @click.stop="$router.push(item.route)"
+                  @click="$router.push(item.route)"
                 >
                   <div
                     class="icon-box w-[44px] h-[44px] rounded-lg flex-center mb-12"
