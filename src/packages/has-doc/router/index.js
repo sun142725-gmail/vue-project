@@ -63,6 +63,12 @@ const routes = [
     meta: { title: 'SelfForm 表单' }
   },
   {
+    path: '/demo/drawer',
+    name: 'DrawerDemo',
+    component: () => import('../views/demos/DrawerDemo.vue'),
+    meta: { title: 'SelfDrawer 抽屉' }
+  },
+  {
     path: '/demo/swiper',
     name: 'SwiperDemo',
     component: () => import('../views/demos/SwiperDemo.vue'),

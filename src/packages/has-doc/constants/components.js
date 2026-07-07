@@ -40,6 +40,14 @@ export const COMPONENT_LIST = [
     color: '#0ea5e9'
   },
   {
+    name: 'SelfDrawer',
+    title: '抽屉',
+    desc: '四向 / 手势 / 嵌套滚动',
+    icon: 'apps-o',
+    route: '/demo/drawer',
+    color: '#0369a1'
+  },
+  {
     name: 'BaseTag',
     title: '标签',
     desc: '状态 / 颜色 / 空心',

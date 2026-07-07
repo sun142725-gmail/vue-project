@@ -102,6 +102,11 @@ export default {
     // 7. 自定义移动端安全区、底部tab高度
     extend: {
       padding: {
+        // 约束规定：16px 基础留白 + 系统手势条高度
+        'safe-bottom': 'calc(1rem + env(safe-area-inset-bottom, 0))',
+        'safe-only': 'env(safe-area-inset-bottom, 0)',
+        'safe-top': 'calc(1rem + env(safe-area-inset-top, 0))',
+        // 兼容旧用法（无 1rem 基础留白）
         safe_bottom: 'env(safe-area-inset-bottom)',
         safe_top: 'env(safe-area-inset-top)',
       },
